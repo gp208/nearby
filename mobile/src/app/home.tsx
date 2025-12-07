@@ -1,5 +1,6 @@
 import { Categories, CategoriesProps } from '@/components/categories'
 import { PlaceProps } from '@/components/place'
+import { Places } from '@/components/places'
 import { api } from '@/services/api'
 import { useEffect, useState } from 'react'
 import { Alert, View } from 'react-native'
@@ -27,7 +28,6 @@ export default function Home() {
       if (!category) return
       const {data} = await api.get('/markets/category/' + category)
       setMarket(data)
-      console.log(data)
     } catch (error) {
       console.log(error)
       Alert.alert('Locais', 'Não foi possível carregar os locais.')
@@ -39,6 +39,7 @@ export default function Home() {
   return (
     <View style={{flex: 1}}>
       <Categories data={categories} onSelect={setCategory} selected={category} />
+      <Places data={markets} />
     </View>
   )
 }
