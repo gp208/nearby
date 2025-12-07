@@ -20,6 +20,7 @@ export default function Market() {
   const [_, requestPermission] = useCameraPermissions()
   const params = useLocalSearchParams<{id: string}>()
   const qrLock = useRef(false)
+  console.log('ID do estabelecimento:', params.id)
   
   async function fetchMarket() {
     try {
@@ -38,6 +39,7 @@ export default function Market() {
     try {
       const {granted} = await requestPermission()
       if (!granted) return Alert.alert('Câmera', 'Você precisa habilitar o uso da câmera')
+        qrLock.current = false
       setIsVisibleCameraModal(true)
     } catch(error) {
       console.log(error)
@@ -57,7 +59,16 @@ export default function Market() {
     } finally {setIsFetchingCoupon(false)}
   }
 
-  useEffect(() => {fetchMarket()}, [params.id])
+  function handleUseCoupon(id: string) {
+    setIsVisibleCameraModal(false)
+    Alert.alert(
+      'Cupom',
+      'Não é possível reutilizar um cupom resgatado. Deseja realmente resgatar o cupom?',
+      [{style: 'cancel', text: 'Não'}, {text: 'Sim', onPress: () => getCoupon(id)}]
+    )
+  }
+
+  useEffect(() => {fetchMarket()}, [params.id, coupon])
 
   if (isLoading) return <Loading />
   if (!data) return <Redirect href='/home' />
@@ -80,7 +91,7 @@ export default function Market() {
           onBarcodeScanned={({data}) => {
             if (data && !qrLock.current) {
               qrLock.current = true
-              setTimeout(() => console.log(data), 500)
+              setTimeout(() => handleUseCoupon(data), 500)
             }
           }}
         />
