@@ -6,7 +6,10 @@ import { useEffect, useState } from 'react'
 import { Alert, View } from 'react-native'
 import MapView, { Marker } from 'react-native-maps'
 
-type MarketProps = PlaceProps
+type MarketProps = PlaceProps & {
+  latitude: number
+  longitude: number
+}
 
 const currentLocation = {
   latitude: -23.561187293883442,
@@ -62,6 +65,14 @@ export default function Home() {
           }}
           image={require('@/assets/location.png')}
         />
+        {markets.map(item => (
+          <Marker
+            key={item.id}
+            identifier={item.id}
+            coordinate={{latitude: item.latitude, longitude: item.longitude}}
+            image={require('@/assets/pin.png')}
+          />
+        ))}
       </MapView>
       <Places data={markets} />
     </View>
