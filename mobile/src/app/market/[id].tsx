@@ -7,7 +7,7 @@ import { api } from '@/services/api'
 import { CameraView, useCameraPermissions } from 'expo-camera'
 import { Redirect, router, useLocalSearchParams } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
-import { Alert, Modal, View } from 'react-native'
+import { Alert, Modal, ScrollView, StatusBar, View } from 'react-native'
 
 type DataProps = PropsDetails & {cover: string}
 
@@ -74,9 +74,13 @@ export default function Market() {
   if (!data) return <Redirect href='/home' />
   return (
     <View style={{flex: 1}}>
-      <Cover uri={data.cover} />
-      <Details data={data} />
-      {coupon && <Coupon code={coupon} />}
+      <StatusBar barStyle='light-content' hidden={isVisibleCameraModal} />
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <Cover uri={data.cover} />
+        <Details data={data} />
+        {coupon && <Coupon code={coupon} />}
+      </ScrollView>
+      
 
       <View style={{padding: 32}}>
         <Button onPress={handleOpenCamera}>
