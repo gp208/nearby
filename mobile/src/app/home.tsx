@@ -1,12 +1,15 @@
+import { Categories, CategoriesProps } from '@/components/categories'
 import { api } from '@/services/api'
-import { useEffect } from 'react'
-import { Alert, Text, View } from 'react-native'
+import { useEffect, useState } from 'react'
+import { Alert, View } from 'react-native'
 
 export default function Home() {
+  const [categories, setCategories] = useState<CategoriesProps>([])
+
   async function fetchCategories() {
     try {
       const {data} = await api.get('/categories')
-      console.log(data)
+      setCategories(data)
     } catch (error) {
       console.log(error)
       Alert.alert('Categorias', 'Não foi possível carregar as categorias.')
@@ -14,9 +17,5 @@ export default function Home() {
   }
 
   useEffect(() => {fetchCategories()}, [])
-  return (
-    <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
-      <Text>Home</Text>
-    </View>
-  )
+  return <View style={{flex: 1}}><Categories data={categories} /></View>
 }
